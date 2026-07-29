@@ -1,5 +1,16 @@
 # App Analyzer
 
+[![License: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![Docker](https://img.shields.io/badge/Docker-Destekli-2496ED?logo=docker&logoColor=white)](Dockerfile)
+[![Açık Kaynak](https://img.shields.io/badge/Açık%20Kaynak-Evet-brightgreen)]()
+
+<p align="center">
+  <img src="public/bud-ss.png" alt="App Analyzer ekran görüntüsü" width="900" />
+</p>
+
 Web sitelerini ve SaaS uygulamalarını erişilebilirlik, güvenlik, performans ve HTML kalitesi açısından denetleyen açık kaynak analiz aracı. Playwright ile gerçek bir tarayıcı üzerinden sayfa sayfa tarama yapar; her sayfaya ait bulguları uluslararası standartlara göre skorlar, HTML rapor, ekran görüntüsü ve video kaydı üretir.
 
 Giriş gerektiren uygulamaları (e-posta/şifre ile oturum açarak) denetleyebildiği gibi, herhangi bir açık web sitesini de kimlik doğrulaması olmadan analiz edebilir.
