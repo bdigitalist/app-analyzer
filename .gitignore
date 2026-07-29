@@ -48,6 +48,12 @@ CLAUDE.md
 # workspace plans
 /workspaces/
 
+# docs (deploy scripts, internal notes)
+/docs/
+
+# internal scripts
+/scripts/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
