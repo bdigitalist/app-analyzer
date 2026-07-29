@@ -8,12 +8,12 @@ Giriş gerektiren uygulamaları (e-posta/şifre ile oturum açarak) denetleyebil
 
 ---
 
-## Mimari Genel Bakis
+## Mimari Genel Bakış
 
 ```mermaid
 flowchart TD
-    UI["Tek Sayfa Arayuzu"] -->|URL + yapilandirma| API["Next.js API Katmani"]
-    API --> Discover["Sayfa Kesfetme<br/>(Link Crawler)"]
+    UI["Tek Sayfa Arayüzü"] -->|URL + yapılandırma| API["Next.js API Katmanı"]
+    API --> Discover["Sayfa Keşfetme<br/>(Link Crawler)"]
     API --> RunEngine["Denetim Motoru"]
     API --> VideoEngine["Video Motoru"]
 
@@ -23,78 +23,78 @@ flowchart TD
     RunEngine --> Playwright["Playwright Chromium"]
     VideoEngine --> Playwright
 
-    Playwright --> DOMChecks["HTML / WCAG<br/>Yapisal Kontrol"]
+    Playwright --> DOMChecks["HTML / WCAG<br/>Yapısal Kontrol"]
     Playwright --> AxeScan["axe-core<br/>WCAG 2.x Tarama"]
-    Playwright --> SecurityChecks["OWASP<br/>HTTP Baslik Analizi"]
+    Playwright --> SecurityChecks["OWASP<br/>HTTP Başlık Analizi"]
     Playwright --> PerfChecks["Web Vitals<br/>FCP / TTFB / DOM"]
-    Playwright --> Screenshots["Ekran Goruntusu"]
+    Playwright --> Screenshots["Ekran Görüntüsü"]
 
-    DOMChecks --> ScoreEngine["Skor Motoru<br/>ISO 25010 Esleme"]
+    DOMChecks --> ScoreEngine["Skor Motoru<br/>ISO 25010 Eşleme"]
     AxeScan --> ScoreEngine
     SecurityChecks --> ScoreEngine
     PerfChecks --> ScoreEngine
 
     ScoreEngine --> Report["HTML Rapor"]
     Screenshots --> Report
-    VideoEngine --> VideoFile["Video Kaydi"]
+    VideoEngine --> VideoFile["Video Kaydı"]
 ```
 
 ---
 
-## Denetim Akisi
+## Denetim Akışı
 
-Bir URL'nin sisteme girisinden rapor olusumuna kadar gecen adimlar:
+Bir URL'nin sisteme girişinden rapor oluşumuna kadar geçen adımlar:
 
-1. Kullanici hedef URL'yi ve mod secimini (uygulama/acik site) girer
-2. **Sayfa kesfetme:** Playwright baslatilir, hedef siteye gidilir (gerekirse oturum acilir), BFS tabanli link crawler ile erisilebilir sayfalar bulunur
-3. **Rota onaylama:** Bulunan rotalar kullaniciya sunulur; istenmeyen sayfalar cikarilabilir
-4. Her sayfa icin sirayla:
-   - Sayfa yuklenir, DOM stabilizasyonu beklenir
-   - **axe-core taramasi** calistirilir (WCAG 2.x A/AA kurallari)
-   - **HTTP yonit basiklari** incelenir (HSTS, CSP, X-Frame-Options vb.)
-   - **Performans metrikleri** toplanir (Navigation Timing API)
-   - **HTML yapisal kontroller** yapilir (baslik, dil, meta, form etiketi)
-   - Tam sayfa ve above-fold **ekran goruntusu** alinir
-5. **Skor hesaplama:** Tum bulgular agirlikli formule gore 0-100 arasi skora donusturulur; ISO/IEC 25010 kalite karakteristiklerine eslenir
-6. **Rapor uretimi:** Sayfa bazli bulgular, kriter sonuclari ve genel saglik skoru iceren HTML rapor olusturulur
+1. Kullanıcı hedef URL'yi ve mod seçimini (uygulama/açık site) girer
+2. **Sayfa keşfetme:** Playwright başlatılır, hedef siteye gidilir (gerekirse oturum açılır), BFS tabanlı link crawler ile erişilebilir sayfalar bulunur
+3. **Rota onaylama:** Bulunan rotalar kullanıcıya sunulur; istenmeyen sayfalar çıkarılabilir
+4. Her sayfa için sırayla:
+   - Sayfa yüklenir, DOM stabilizasyonu beklenir
+   - **axe-core taraması** çalıştırılır (WCAG 2.x A/AA kuralları)
+   - **HTTP yanıt başlıkları** incelenir (HSTS, CSP, X-Frame-Options vb.)
+   - **Performans metrikleri** toplanır (Navigation Timing API)
+   - **HTML yapısal kontroller** yapılır (başlık, dil, meta, form etiketi)
+   - Tam sayfa ve above-fold **ekran görüntüsü** alınır
+5. **Skor hesaplama:** Tüm bulgular ağırlıklı formüle göre 0–100 arası skora dönüştürülür; ISO/IEC 25010 kalite karakteristiklerine eşlenir
+6. **Rapor üretimi:** Sayfa bazlı bulgular, kriter sonuçları ve genel sağlık skoru içeren HTML rapor oluşturulur
 
-Video modunda 4. adimda analiz yerine akici kaydirmali ekran videosu kaydedilir.
+Video modunda 4. adımda analiz yerine akıcı kaydırmalı ekran videosu kaydedilir.
 
 ---
 
-## Denetim Standartlari
+## Denetim Standartları
 
 ### WCAG 2.2 Level A/AA
 
-Deque axe-core motoru ile otomatik WCAG 2.x A/AA kural taramasi. Ek olarak DOM yapisi uzerinden dil tanimi, baslik hiyerarsisi, gorsel alt metni ve form etiketi gibi yapisal erisilebirlik kontrolleri.
+Deque axe-core motoru ile otomatik WCAG 2.x A/AA kural taraması. Ek olarak DOM yapısı üzerinden dil tanımı, başlık hiyerarşisi, görsel alt metni ve form etiketi gibi yapısal erişilebilirlik kontrolleri.
 
-**Yontem:** axe-core + DOM yapisal kontroller
+**Yöntem:** axe-core + DOM yapısal kontroller
 **Referans:** W3C Recommendation — Web Content Accessibility Guidelines 2.2
 
 ### OWASP Secure Headers / ASVS
 
-HTTP yanit basliklarinin incelenmesi: Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, Referrer-Policy varlik ve deger kontrolu.
+HTTP yanıt başlıklarının incelenmesi: Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, Referrer-Policy varlık ve değer kontrolü.
 
-**Yontem:** HTTP yanit basligi analizi
+**Yöntem:** HTTP yanıt başlığı analizi
 **Referans:** OWASP Secure Headers Project, ASVS V14 Configuration
 
 ### Web Vitals
 
-Navigation Timing ve Paint Timing API'leri uzerinden FCP (First Contentful Paint), TTFB (Time to First Byte) ve DOM boyutu sinyalleri. Sonuclar web.dev esiklerine gore degerlendirilir.
+Navigation Timing ve Paint Timing API'leri üzerinden FCP (First Contentful Paint), TTFB (Time to First Byte) ve DOM boyutu sinyalleri. Sonuçlar web.dev eşiklerine göre değerlendirilir.
 
-**Yontem:** Navigation Timing & Paint Timing API
-**Referans:** web.dev / Chrome UX Report esikleri
+**Yöntem:** Navigation Timing & Paint Timing API
+**Referans:** web.dev / Chrome UX Report eşikleri
 
 ### HTML Living Standard
 
-Belge basligi, dil tanimi, viewport meta, karakter seti ve diger temel HTML meta verilerinin dogrulanmasi.
+Belge başlığı, dil tanımı, viewport meta, karakter seti ve diğer temel HTML meta verilerinin doğrulanması.
 
-**Yontem:** DOM / meta belge kalitesi kontrolleri
+**Yöntem:** DOM / meta belge kalitesi kontrolleri
 **Referans:** WHATWG HTML — Document Metadata & Outlining
 
 ### ISO/IEC 25010
 
-Tum denetim bulgulari ISO/IEC 25010 yazilim kalite modeline (SQuaRE) gore performans verimliligi, guvenlik, erisilebilirlik ve kullanilabilirlik karakteristiklerine eslenir.
+Tüm denetim bulguları ISO/IEC 25010 yazılım kalite modeline (SQuaRE) göre performans verimliliği, güvenlik, erişilebilirlik ve kullanılabilirlik karakteristiklerine eşlenir.
 
 **Referans:** ISO/IEC 25010 — Systems and Software Quality Requirements and Evaluation
 
@@ -102,93 +102,93 @@ Tum denetim bulgulari ISO/IEC 25010 yazilim kalite modeline (SQuaRE) gore perfor
 
 ## Neden App Analyzer?
 
-| Ozellik | App Analyzer | Lighthouse | WAVE | axe DevTools |
+| Özellik | App Analyzer | Lighthouse | WAVE | axe DevTools |
 |---------|:---:|:---:|:---:|:---:|
-| Oturum acarak uygulama denetimi | + | - | - | - |
-| Coklu sayfa otomatik tarama | + | - | - | - |
-| axe-core WCAG taramasi | + | + | + | + |
-| OWASP guvenlik basliklari | + | Kismi | - | - |
-| Video kaydi | + | - | - | - |
-| Sayfa basi ekran goruntusu | + | + | - | - |
-| Agirlikli saglik skoru | + | + | - | - |
-| Self-hosted / acik kaynak | + | + | + | - |
+| Oturum açarak uygulama denetimi | + | - | - | - |
+| Çoklu sayfa otomatik tarama | + | - | - | - |
+| axe-core WCAG taraması | + | + | + | + |
+| OWASP güvenlik başlıkları | + | Kısmi | - | - |
+| Video kaydı | + | - | - | - |
+| Sayfa başı ekran görüntüsü | + | + | - | - |
+| Ağırlıklı sağlık skoru | + | + | - | - |
+| Self-hosted / açık kaynak | + | + | + | - |
 | Tek komutla Docker deploy | + | - | - | - |
 
-Temel fark: App Analyzer kimlik dogrulamasi gerektiren SaaS uygulamalarinda otomatik oturum acarak coklu sayfa denetimi yapabilir. Diger araclar genellikle tek sayfa ve acik erisimli sitelerle sinirlidir.
+Temel fark: App Analyzer kimlik doğrulaması gerektiren SaaS uygulamalarında otomatik oturum açarak çoklu sayfa denetimi yapabilir. Diğer araçlar genellikle tek sayfa ve açık erişimli sitelerle sınırlıdır.
 
 ---
 
-## Uretilen Ciktilar
+## Üretilen Çıktılar
 
-| Cikti | Aciklama |
+| Çıktı | Açıklama |
 |-------|----------|
-| **Saglik Skoru** | 0-100 arasi agirlikli genel puan. 90+ Saglam, 70-89 Iyilestirilebilir, 40-69 Dikkat Gerektirir, <40 Oncelikli Iyilestirme. |
-| **Sayfa Bazli Bulgular** | Her sayfa icin Kritik / Oneri / Uygun olarak siniflandirilmis detayli bulgular. |
-| **Ekran Goruntusu** | Her sayfa icin tam sayfa ve above-fold ekran goruntuleri. |
-| **Video Kaydi** | Masaustu (1440x900) veya mobil (390x844) viewport'unda tum sayfalarin akici kaydirmali video kaydi. |
-| **HTML Rapor** | Standart bazli kriter sonuclari, gozlemler ve kabul gerekcelerini iceren detayli denetim raporu. |
+| **Sağlık Skoru** | 0–100 arası ağırlıklı genel puan. 90+ Sağlam, 70–89 İyileştirilebilir, 40–69 Dikkat Gerektirir, <40 Öncelikli İyileştirme. |
+| **Sayfa Bazlı Bulgular** | Her sayfa için Kritik / Öneri / Uygun olarak sınıflandırılmış detaylı bulgular. |
+| **Ekran Görüntüsü** | Her sayfa için tam sayfa ve above-fold ekran görüntüleri. |
+| **Video Kaydı** | Masaüstü (1440×900) veya mobil (390×844) viewport'unda tüm sayfaların akıcı kaydırmalı video kaydı. |
+| **HTML Rapor** | Standart bazlı kriter sonuçları, gözlemler ve kabul gerekçelerini içeren detaylı denetim raporu. |
 
 ---
 
-## Proje Yapisi
+## Proje Yapısı
 
 ```
 src/
-  app/                        # Next.js sayfa ve API route'lari
+  app/                        # Next.js sayfa ve API route'ları
     api/
-      discover/               # Sayfa kesfetme endpoint'i
-      runs/                   # Denetim/video kosu yonetimi
-      live/                   # Canli onizleme stream
-      catalog/                # Rota katalogu
+      discover/               # Sayfa keşfetme endpoint'i
+      runs/                   # Denetim/video koşu yönetimi
+      live/                   # Canlı önizleme stream
+      catalog/                # Rota kataloğu
   components/
-    analyzer/                 # Tek sayfa analiz arayuzu (React)
+    analyzer/                 # Tek sayfa analiz arayüzü (React)
   lib/
     analyzer/
       discover.ts             # BFS link crawler
-      run.ts                  # Denetim motoru (sayfa basi analiz dongusu)
-      video-run.ts            # Video kayit motoru
-      standards.ts            # Standart kriter degerlendirmesi
-      checks.ts               # DOM bulgu toplayicilari
-      axe-scan.ts             # axe-core WCAG taramasi
-      health-score.ts         # Agirlikli skor hesaplama
-      methodology.ts          # Standart cerceve tanimlari
-      report-html.ts          # HTML rapor uretici
-      request-security.ts     # Rate limit, SSRF koruma, girdi dogrulama
-      live-preview.ts         # Gercek zamanli onizleme yakalama
-      cleanup.ts              # Gecici veri temizligi (public mod)
-      store.ts                # Dosya tabanli kosu veri deposu
+      run.ts                  # Denetim motoru (sayfa başı analiz döngüsü)
+      video-run.ts            # Video kayıt motoru
+      standards.ts            # Standart kriter değerlendirmesi
+      checks.ts               # DOM bulgu toplayıcıları
+      axe-scan.ts             # axe-core WCAG taraması
+      health-score.ts         # Ağırlıklı skor hesaplama
+      methodology.ts          # Standart çerçeve tanımları
+      report-html.ts          # HTML rapor üretici
+      request-security.ts     # Rate limit, SSRF koruma, girdi doğrulama
+      live-preview.ts         # Gerçek zamanlı önizleme yakalama
+      cleanup.ts              # Geçici veri temizliği (public mod)
+      store.ts                # Dosya tabanlı koşu veri deposu
 public/                       # Statik dosyalar (logo, ikonlar)
 ```
 
 ---
 
-## Kullanilan Teknolojiler
+## Kullanılan Teknolojiler
 
-| Teknoloji | Gorev |
+| Teknoloji | Görev |
 |-----------|-------|
-| **Next.js 16** | API route'lari ve React arayuzu icin full-stack framework. Standalone output ile Docker uyumlu. |
-| **React 19** | Tek sayfa analiz arayuzu. |
-| **TypeScript** | Tip guvenligi; tum analiz motoru ve API katmani typed. |
-| **Playwright** | Gercek Chromium tarayicisi uzerinden sayfa yukleme, DOM erisimi, ekran goruntusu ve video kaydi. |
-| **axe-core** | Deque tarafindan gelistirilen WCAG 2.x A/AA otomatik erisilebirlik tarama motoru. |
-| **Framer Motion** | Arayuz animasyonlari ve modal gecisleri. |
+| **Next.js 16** | API route'ları ve React arayüzü için full-stack framework. Standalone output ile Docker uyumlu. |
+| **React 19** | Tek sayfa analiz arayüzü. |
+| **TypeScript** | Tip güvenliği; tüm analiz motoru ve API katmanı typed. |
+| **Playwright** | Gerçek Chromium tarayıcısı üzerinden sayfa yükleme, DOM erişimi, ekran görüntüsü ve video kaydı. |
+| **axe-core** | Deque tarafından geliştirilen WCAG 2.x A/AA otomatik erişilebilirlik tarama motoru. |
+| **Framer Motion** | Arayüz animasyonları ve modal geçişleri. |
 | **Tailwind CSS** | Utility-first CSS framework. |
 
 ---
 
-## Tasarim Kararlari
+## Tasarım Kararları
 
-**Modular analiz motoru:** Her denetim katmani (axe taramasi, guvenlik basliklari, performans, HTML kontrolleri) bagimsiz moduldur. Yeni bir standart eklemek icin mevcut modullere dokunmadan yeni bir kontrol fonksiyonu yazmak yeterlidir.
+**Modüler analiz motoru:** Her denetim katmanı (axe taraması, güvenlik başlıkları, performans, HTML kontrolleri) bağımsız modüldür. Yeni bir standart eklemek için mevcut modüllere dokunmadan yeni bir kontrol fonksiyonu yazmak yeterlidir.
 
-**Dosya tabanli depolama:** Veritabani bagimliligi yok. Her kosu `data/projects/<site>/<timestamp>/` altinda JSON ve asset olarak saklanir. Bu yaklasim kurulumu basitlestirir ve tek komutla yedekleme/tasima imkani verir.
+**Dosya tabanlı depolama:** Veritabanı bağımlılığı yok. Her koşu `data/projects/<site>/<timestamp>/` altında JSON ve asset olarak saklanır. Bu yaklaşım kurulumu basitleştirir ve tek komutla yedekleme/taşıma imkanı verir.
 
-**Ayrik skor hesaplama:** Bulgular once ham severity (pass/warn/fail) olarak toplanir, ardindan agirlikli formul ile 0-100 arasi skora donusturulur. Agirliklar kritik bulgularin skoru dusurme etkisini artirarak az sayida pass ile skoru suni olarak yukseltmeyi onler.
+**Ayrık skor hesaplama:** Bulgular önce ham severity (pass/warn/fail) olarak toplanır, ardından ağırlıklı formül ile 0–100 arası skora dönüştürülür. Ağırlıklar kritik bulguların skoru düşürme etkisini artırarak az sayıda pass ile skoru yapay olarak yükseltmeyi önler.
 
-**Canli onizleme:** Analiz sirasinda Playwright sayfasinin goruntuleri periyodik olarak base64 frame'e donusturulur ve SSE ile istemciye aktarilir. Kullanici analiz ilerlemesini gercek zamanli izleyebilir.
+**Canlı önizleme:** Analiz sırasında Playwright sayfasının görüntüleri periyodik olarak base64 frame'e dönüştürülür ve SSE ile istemciye aktarılır. Kullanıcı analiz ilerlemesini gerçek zamanlı izleyebilir.
 
 ---
 
-## Hizli Baslangic
+## Hızlı Başlangıç
 
 ```bash
 npm install
@@ -196,55 +196,55 @@ npx playwright install chromium
 npm run dev
 ```
 
-Tarayicida [http://localhost:3000](http://localhost:3000) adresini ac.
+Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini aç.
 
 ---
 
-## Docker ile Calistirma
+## Docker ile Çalıştırma
 
 ```bash
 docker compose up -d --build
 docker compose logs -f app-analyzer
 ```
 
-Uygulama [http://localhost:3100](http://localhost:3100) adresinde calisir.
+Uygulama [http://localhost:3100](http://localhost:3100) adresinde çalışır.
 
 ---
 
-## Ortam Degiskenleri
+## Ortam Değişkenleri
 
-| Degisken | Varsayilan | Aciklama |
+| Değişken | Varsayılan | Açıklama |
 |----------|-----------|----------|
-| `APP_MODE` | `local` | `local`: gecmis gorunur. `public`: gecmis gizli, otomatik temizlik aktif. |
+| `APP_MODE` | `local` | `local`: geçmiş görünür. `public`: geçmiş gizli, otomatik temizlik aktif. |
 
 ---
 
-## Yol Haritasi
+## Yol Haritası
 
-- [ ] PDF rapor disa aktarim
-- [ ] JSON cikti formati
-- [ ] CI/CD entegrasyonu (CLI modu, exit code ile basarisizlik bildirimi)
-- [ ] Zamanlanmis periyodik denetim
-- [ ] Coklu tarayici destegi (Firefox, WebKit)
-- [ ] Lighthouse skor karsilastirmasi
+- [ ] PDF rapor dışa aktarım
+- [ ] JSON çıktı formatı
+- [ ] CI/CD entegrasyonu (CLI modu, exit code ile başarısızlık bildirimi)
+- [ ] Zamanlanmış periyodik denetim
+- [ ] Çoklu tarayıcı desteği (Firefox, WebKit)
+- [ ] Lighthouse skor karşılaştırması
 - [ ] Webhook bildirimleri
 
 ---
 
-## Katki
+## Katkı
 
-Katkilara acigiz. Hata bildirimi, ozellik onerisi veya kod katkisi icin GitHub Issues kullanabilirsiniz.
+Katkılara açığız. Hata bildirimi, özellik önerisi veya kod katkısı için GitHub Issues kullanabilirsiniz.
 
 1. Repoyu fork edin
-2. Ozellik dalinda calisin (`git checkout -b feature/yeni-ozellik`)
-3. Degisikliklerinizi commit edin
-4. Pull request acin
+2. Özellik dalında çalışın (`git checkout -b feature/yeni-ozellik`)
+3. Değişikliklerinizi commit edin
+4. Pull request açın
 
 ---
 
-## Surumleme
+## Sürümleme
 
-Bu proje [Semantic Versioning](https://semver.org/) kullanir.
+Bu proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ---
 
