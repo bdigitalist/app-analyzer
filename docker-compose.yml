@@ -1,0 +1,16 @@
+services:
+  app-analyzer:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:3000"
+    environment:
+      - APP_MODE=public
+      - NODE_ENV=production
+    volumes:
+      - analyzer-data:/app/data
+    tmpfs:
+      - /tmp:size=2G
+
+volumes:
+  analyzer-data:
