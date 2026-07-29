@@ -663,6 +663,23 @@ select.hud-field {
   line-height: 1.25;
 }
 
+.hud-powered-by {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--fg-dim);
+  opacity: 0.55;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  margin-left: 0.15rem;
+  white-space: nowrap;
+}
+
+.hud-powered-by:hover {
+  opacity: 0.85;
+  color: var(--green);
+}
+
 .hud-header-logo {
   width: 1.75rem;
   height: 1.75rem;

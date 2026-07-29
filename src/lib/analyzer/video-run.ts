@@ -48,11 +48,15 @@ export function videoFileName(
   return `${slug}-${viewportMode}.webm`;
 }
 
+const BROWSER_ARGS = ["--disable-dev-shm-usage", "--no-sandbox", "--disable-setuid-sandbox"];
+
 async function launchBrowser(headless: boolean): Promise<Browser> {
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined;
   try {
     return await chromium.launch({
       headless,
-      args: ["--disable-dev-shm-usage"],
+      executablePath,
+      args: BROWSER_ARGS,
     });
   } catch (launchErr) {
     const msg = launchErr instanceof Error ? launchErr.message : String(launchErr);
@@ -61,13 +65,13 @@ async function launchBrowser(headless: boolean): Promise<Browser> {
       return await chromium.launch({
         channel: "chrome",
         headless,
-        args: ["--disable-dev-shm-usage"],
+        args: BROWSER_ARGS,
       });
     } catch {
       return await chromium.launch({
         channel: "msedge",
         headless,
-        args: ["--disable-dev-shm-usage"],
+        args: BROWSER_ARGS,
       });
     }
   }

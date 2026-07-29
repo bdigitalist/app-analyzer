@@ -2,8 +2,8 @@ services:
   app-analyzer:
     build: .
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3100:3000"
+    expose:
+      - "3000"
     environment:
       - APP_MODE=public
       - NODE_ENV=production
@@ -11,6 +11,25 @@ services:
       - analyzer-data:/app/data
     tmpfs:
       - /tmp:size=2G
+    networks:
+      - traefik-public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-public"
+      - "traefik.http.routers.app-analyzer-http.entrypoints=web"
+      - "traefik.http.routers.app-analyzer-http.rule=Host(`bud.bdigital.ist`)"
+      - "traefik.http.routers.app-analyzer-http.middlewares=app-analyzer-redirect-https"
+      - "traefik.http.middlewares.app-analyzer-redirect-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.app-analyzer-redirect-https.redirectscheme.permanent=true"
+      - "traefik.http.routers.app-analyzer.entrypoints=websecure"
+      - "traefik.http.routers.app-analyzer.rule=Host(`bud.bdigital.ist`)"
+      - "traefik.http.routers.app-analyzer.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.app-analyzer.service=app-analyzer"
+      - "traefik.http.services.app-analyzer.loadbalancer.server.port=3000"
+
+networks:
+  traefik-public:
+    external: true
 
 volumes:
   analyzer-data:

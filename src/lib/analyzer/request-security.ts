@@ -62,8 +62,27 @@ export function enforceRateLimit(
   return null;
 }
 
+/**
+ * "bdigital.ist", "www.bdigital.ist" veya "https://bdigital.ist" kabul eder.
+ * Şema yoksa https:// ekler.
+ */
 export function normalizeSecureBaseUrl(value: string): string {
-  const url = new URL(value.trim().replace(/\/$/, ""));
+  let raw = value.trim().replace(/\/$/, "");
+  if (!raw) {
+    throw new Error("Geçersiz Base URL.");
+  }
+
+  // Şema yoksa https:// ekle (bdigital.ist, www.bdigital.ist)
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)) {
+    raw = `https://${raw}`;
+  }
+
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("Geçersiz Base URL.");
+  }
 
   if (url.username || url.password) {
     throw new Error("URL içinde kullanıcı adı veya şifre kullanmayın.");
@@ -78,6 +97,13 @@ export function normalizeSecureBaseUrl(value: string): string {
     throw new Error(
       "Kimlik bilgilerinin korunması için hedef adres HTTPS kullanmalıdır.",
     );
+  }
+
+  if (!url.hostname || !url.hostname.includes(".")) {
+    // localhost hariç host adı nokta içermeli (ornek.com)
+    if (!localHostnames.has(url.hostname)) {
+      throw new Error("Geçersiz Base URL.");
+    }
   }
 
   return url.toString().replace(/\/$/, "");

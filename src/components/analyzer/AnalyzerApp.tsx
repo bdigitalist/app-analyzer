@@ -973,13 +973,14 @@ export function AnalyzerApp() {
               <span className="text-xs font-medium text-[var(--fg-muted)]">Base URL</span>
               <input
                 className="hud-field"
-                type="url"
+                type="text"
+                inputMode="url"
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
                 placeholder={
                   authMode === "public"
-                    ? "https://ornek-site.com"
-                    : "https://ornek-uygulama.com"
+                    ? "ornek-site.com"
+                    : "ornek-uygulama.com"
                 }
                 autoComplete="off"
                 spellCheck={false}
@@ -1299,6 +1300,14 @@ export function AnalyzerApp() {
                       />
                       <span className="hud-blink">●</span>
                       <span>Bdigi Uygulama Denetçisi</span>
+                      <a
+                        href="https://bdigital.ist"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hud-powered-by"
+                      >
+                        by bdigital.ist
+                      </a>
                     </p>
                     <p className="hud-header-meta truncate">
                       {baseUrl
