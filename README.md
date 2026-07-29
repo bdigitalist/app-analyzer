@@ -94,26 +94,6 @@ Uygulama [http://localhost:3100](http://localhost:3100) adresinde çalışır.
 
 ---
 
-## VPS Deploy
-
-```bash
-# Gerekli Python paketleri
-pip install paramiko python-dotenv
-
-# .env.local dosyasına VPS bilgilerini ekle
-# VPS_IP=...
-# VPS_USER=root
-# VPS_PASSWORD=...
-
-# Deploy
-python docs/deploy/deploy.py
-
-# Temiz deploy (eski container/image sil + yeniden kur)
-python docs/deploy/deploy.py --clean
-```
-
----
-
 ## Ortam Değişkenleri
 
 | Değişken | Varsayılan | Açıklama |
